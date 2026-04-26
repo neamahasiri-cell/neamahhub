@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة نعمه التعليمية | Neamah Educational Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #6B4FA0;
+    --purple-mid: #8B6FC2;
+    --purple-light: #B39DDB;
+    --purple-pale: #EDE7F6;
+    --purple-ultra: #F3EFFE;
+    --lavender: #D1C4E9;
+    --gold: #FFB300;
+    --gold-light: #FFD54F;
+    --pink: #F06292;
+    --pink-light: #FCE4EC;
+    --teal: #4DB6AC;
+    --teal-light: #E0F2F1;
+    --orange: #FF8A65;
+    --orange-light: #FBE9E7;
+    --blue: #64B5F6;
+    --blue-light: #E3F2FD;
+    --green: #81C784;
+    --green-light: #E8F5E9;
+    --white: #FFFFFF;
+    --text-dark: #3D2B6B;
+    --text-mid: #6B4FA0;
+    --text-light: #9575CD;
+    --bg-main: #FAF8FF;
+    --shadow-soft: 0 8px 32px rgba(107,79,160,0.12);
+    --shadow-card: 0 4px 20px rgba(107,79,160,0.15);
+    --radius-card: 20px;
+    --radius-pill: 50px;
+  }
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Tajawal’, sans-serif;
+background: var(–bg-main);
+color: var(–text-dark);
+overflow-x: hidden;
+direction: rtl;
+}
+
+/* ─── DECORATIVE BACKGROUND DOTS ─── */
+body::before {
+content:’’;
+position:fixed; top:0; left:0; width:100%; height:100%;
+background-image:
+radial-gradient(circle, rgba(179,157,219,0.18) 1.5px, transparent 1.5px),
+radial-gradient(circle, rgba(240,98,146,0.10) 1px, transparent 1px);
+background-size: 28px 28px, 14px 14px;
+background-position: 0 0, 7px 7px;
+pointer-events:none; z-index:0;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+position: sticky; top:0; z-index:100;
+background: rgba(255,255,255,0.92);
+backdrop-filter: blur(16px);
+border-bottom: 2px solid var(–lavender);
+padding: 0 40px;
+display: flex; align-items: center; justify-content: space-between;
+height: 72px;
+box-shadow: 0 2px 20px rgba(107,79,160,0.08);
+}
+.nav-logo {
+display:flex; align-items:center; gap:10px;
+}
+.nav-logo .logo-icon {
+width:44px; height:44px; border-radius:12px;
+background: linear-gradient(135deg, var(–purple-deep), var(–purple-mid));
+display:flex; align-items:center; justify-content:center;
+font-size:22px; color:white;
+box-shadow: 0 4px 12px rgba(107,79,160,0.35);
+}
+.nav-logo .logo-text {
+font-weight:800; font-size:17px; color:var(–purple-deep);
+line-height:1.2;
+}
+.nav-logo .logo-sub {
+font-size:11px; color:var(–text-light); font-weight:400;
+}
+.nav-links {
+display:flex; gap:6px; list-style:none;
+}
+.nav-links a {
+text-decoration:none; padding:8px 16px; border-radius:var(–radius-pill);
+font-size:14px; font-weight:600; color:var(–text-mid);
+transition: all 0.2s;
+}
+.nav-links a:hover {
+background: var(–purple-pale); color:var(–purple-deep);
+}
+.nav-links a.active {
+background: var(–purple-deep); color:white;
+}
+.nav-cta {
+background: linear-gradient(135deg, var(–gold), var(–gold-light));
+color: var(–text-dark) !important;
+font-weight:700 !important;
+box-shadow: 0 4px 12px rgba(255,179,0,0.35);
+}
+
+/* ─── HERO ─── */
+.hero {
+position:relative; z-index:1;
+min-height: 92vh;
+display:flex; align-items:center;
+padding: 60px 60px 40px;
+overflow:hidden;
+}
+.hero-bg-circle {
+position:absolute;
+border-radius:50%;
+pointer-events:none;
+}
+.hero-bg-circle.c1 {
+width:520px; height:520px;
+background: radial-gradient(circle, rgba(179,157,219,0.22), transparent 70%);
+top:-120px; left:-80px;
+}
+.hero-bg-circle.c2 {
+width:380px; height:380px;
+background: radial-gradient(circle, rgba(240,98,146,0.12), transparent 70%);
+bottom:-60px; right:200px;
+}
+.hero-bg-circle.c3 {
+width:260px; height:260px;
+background: radial-gradient(circle, rgba(255,179,0,0.14), transparent 70%);
+top:100px; right:-40px;
+}
+
+.hero-content {
+flex:1; max-width:600px; position:relative;
+}
+.hero-badge {
+display:inline-flex; align-items:center; gap:8px;
+background: var(–purple-pale); border:2px solid var(–lavender);
+border-radius:var(–radius-pill); padding:8px 20px;
+font-size:13px; font-weight:700; color:var(–purple-deep);
+margin-bottom:24px;
+animation: fadeSlideDown 0.7s ease both;
+}
+.hero-badge .dot { width:8px; height:8px; border-radius:50%; background:var(–purple-mid); animation: pulse 2s infinite; }
+
+.hero h1 {
+font-size:clamp(2rem, 5vw, 3.4rem); font-weight:900;
+color:var(–purple-deep); line-height:1.2;
+margin-bottom:10px;
+animation: fadeSlideDown 0.8s 0.1s ease both;
+}
+.hero h1 span { color:var(–pink); }
+.hero-subtitle {
+font-size:16px; color:var(–text-light); font-weight:500; margin-bottom:6px;
+animation: fadeSlideDown 0.8s 0.15s ease both;
+display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.hero-subtitle .tag {
+background:white; border:1.5px solid var(–lavender);
+border-radius:var(–radius-pill); padding:4px 14px;
+font-size:13px; color:var(–purple-mid); font-weight:600;
+}
+.hero-quote {
+margin: 20px 0 32px;
+background: white;
+border-right:5px solid var(–purple-mid);
+border-radius: 0 var(–radius-card) var(–radius-card) 0;
+padding: 20px 24px;
+font-size:17px; font-weight:700; color:var(–text-dark); line-height:1.7;
+box-shadow: var(–shadow-soft);
+animation: fadeSlideDown 0.8s 0.2s ease both;
+}
+.hero-quote .quote-mark { color:var(–purple-light); font-size:36px; line-height:0.5; display:block; margin-bottom:8px; }
+
+.hero-btns {
+display:flex; flex-wrap:wrap; gap:12px;
+animation: fadeSlideDown 0.8s 0.3s ease both;
+}
+.btn {
+display:inline-flex; align-items:center; gap:8px;
+padding:13px 24px; border-radius:var(–radius-pill);
+font-family:‘Tajawal’,sans-serif; font-size:14px; font-weight:700;
+cursor:pointer; border:none; text-decoration:none;
+transition: all 0.25s;
+}
+.btn-primary {
+background: linear-gradient(135deg, var(–purple-deep), var(–purple-mid));
+color:white; box-shadow: 0 6px 20px rgba(107,79,160,0.35);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow: 0 10px 28px rgba(107,79,160,0.45); }
+.btn-outline {
+background:white; border:2px solid var(–lavender); color:var(–text-mid);
+box-shadow: var(–shadow-soft);
+}
+.btn-outline:hover { background:var(–purple-pale); transform:translateY(-2px); }
+.btn-gold {
+background: linear-gradient(135deg, var(–gold), var(–gold-light));
+color:var(–text-dark); box-shadow: 0 6px 18px rgba(255,179,0,0.35);
+}
+.btn-gold:hover { transform:translateY(-2px); }
+
+.hero-visual {
+flex:0 0 420px; position:relative;
+animation: fadeSlideLeft 0.9s 0.2s ease both;
+}
+.hero-card-main {
+background:white; border-radius:28px;
+box-shadow: 0 20px 60px rgba(107,79,160,0.18);
+padding:32px; position:relative; overflow:hidden;
+}
+.hero-card-main::before {
+content:’’;
+position:absolute; top:0; right:0;
+width:100%; height:6px;
+background: linear-gradient(90deg, var(–purple-deep), var(–pink), var(–gold));
+}
+.teacher-avatar {
+width:90px; height:90px; border-radius:50%;
+background: linear-gradient(135deg, var(–purple-pale), var(–lavender));
+display:flex; align-items:center; justify-content:center;
+font-size:44px; margin:0 auto 16px;
+border:4px solid white; box-shadow: 0 8px 24px rgba(107,79,160,0.25);
+}
+.teacher-name { text-align:center; font-size:22px; font-weight:900; color:var(–purple-deep); }
+.teacher-role { text-align:center; font-size:13px; color:var(–text-light); font-weight:500; margin-top:4px; }
+
+.stats-mini {
+display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px;
+}
+.stat-mini-card {
+background:var(–purple-ultra); border-radius:16px; padding:14px 12px; text-align:center;
+border:1.5px solid var(–lavender);
+}
+.stat-mini-card .val { font-size:22px; font-weight:900; color:var(–purple-deep); }
+.stat-mini-card .lbl { font-size:11px; color:var(–text-light); font-weight:500; }
+
+.floating-badge {
+position:absolute; background:white; border-radius:16px;
+padding:10px 16px; box-shadow: var(–shadow-card);
+font-size:12px; font-weight:700; display:flex; align-items:center; gap:8px;
+border:1.5px solid var(–lavender);
+animation: floatAnim 4s ease-in-out infinite;
+}
+.fb1 { top:-18px; right:-18px; animation-delay:0s; }
+.fb2 { bottom:-18px; left:-18px; animation-delay:2s; }
+
+/* ─── SECTION GENERIC ─── */
+section { position:relative; z-index:1; }
+.section-header {
+text-align:center; margin-bottom:48px;
+}
+.section-label {
+display:inline-block;
+background:var(–purple-pale); border:1.5px solid var(–lavender);
+border-radius:var(–radius-pill); padding:6px 20px;
+font-size:13px; font-weight:700; color:var(–purple-mid);
+margin-bottom:12px;
+}
+.section-title {
+font-size:clamp(1.6rem, 4vw, 2.4rem); font-weight:900; color:var(–purple-deep);
+margin-bottom:10px; line-height:1.2;
+}
+.section-title span { color:var(–pink); }
+.section-desc { font-size:15px; color:var(–text-light); max-width:560px; margin:0 auto; line-height:1.8; }
+.section-divider {
+display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:48px;
+}
+.section-divider .line { height:2px; width:60px; background:var(–lavender); border-radius:2px; }
+.section-divider .diamond {
+width:10px; height:10px; background:var(–purple-mid);
+transform:rotate(45deg); border-radius:2px;
+}
+
+.container { max-width:1200px; margin:0 auto; padding:0 40px; }
+.py-section { padding:80px 0; }
+
+/* ─── ABOUT SECTION ─── */
+.about-section { background:white; }
+.about-inner {
+display:flex; gap:56px; align-items:center;
+}
+.about-text { flex:1; }
+.about-text p { font-size:16px; line-height:1.9; color:#5a4a7a; margin-bottom:20px; }
+.about-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.chip {
+background:var(–purple-pale); border:1.5px solid var(–lavender);
+border-radius:var(–radius-pill); padding:7px 18px;
+font-size:13px; font-weight:700; color:var(–purple-mid);
+display:flex; align-items:center; gap:6px;
+}
+.about-visual { flex:0 0 360px; }
+.about-card {
+background:var(–purple-ultra); border-radius:28px; padding:32px;
+border:2px solid var(–lavender);
+box-shadow: var(–shadow-soft);
+}
+.about-card-title { font-size:18px; font-weight:900; color:var(–purple-deep); margin-bottom:20px; }
+.about-list li {
+list-style:none; display:flex; align-items:flex-start; gap:10px;
+padding:10px 0; border-bottom:1px dashed var(–lavender);
+font-size:14px; color:var(–text-dark); font-weight:500; line-height:1.6;
+}
+.about-list li:last-child { border-bottom:none; }
+.about-list .check { color:var(–purple-mid); font-size:18px; flex-shrink:0; }
+
+/* ─── STATS SECTION ─── */
+.stats-section { background:linear-gradient(135deg, var(–purple-deep) 0%, #8B6FC2 100%); padding:60px 0; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.stat-card {
+background:rgba(255,255,255,0.12); backdrop-filter:blur(12px);
+border:2px solid rgba(255,255,255,0.2); border-radius:24px;
+padding:32px 24px; text-align:center;
+transition:all 0.3s;
+}
+.stat-card:hover { background:rgba(255,255,255,0.2); transform:translateY(-4px); }
+.stat-icon { font-size:36px; margin-bottom:12px; display:block; }
+.stat-num {
+font-size:2.6rem; font-weight:900; color:white; line-height:1;
+margin-bottom:6px;
+}
+.stat-num .plus { color:var(–gold-light); }
+.stat-label { font-size:14px; color:rgba(255,255,255,0.8); font-weight:600; }
+
+/* ─── QUICK SECTIONS ─── */
+.quick-section { background:var(–bg-main); }
+.quick-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.quick-card {
+background:white; border-radius:var(–radius-card); padding:28px 24px;
+border:2px solid transparent; box-shadow:var(–shadow-card);
+transition:all 0.3s; cursor:pointer; position:relative; overflow:hidden;
+}
+.quick-card::before {
+content:’’; position:absolute; top:0; right:0; left:0; height:5px;
+border-radius:4px 4px 0 0;
+}
+.quick-card.purple::before { background:linear-gradient(90deg, var(–purple-deep), var(–purple-mid)); }
+.quick-card.pink::before { background:linear-gradient(90deg, var(–pink), #FF80AB); }
+.quick-card.gold::before { background:linear-gradient(90deg, var(–gold), var(–gold-light)); }
+.quick-card.teal::before { background:linear-gradient(90deg, var(–teal), #80CBC4); }
+.quick-card.orange::before { background:linear-gradient(90deg, var(–orange), #FFAB91); }
+.quick-card.blue::before { background:linear-gradient(90deg, var(–blue), #90CAF9); }
+
+.quick-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(107,79,160,0.18); }
+.quick-card.purple:hover { border-color:var(–lavender); }
+.quick-card.pink:hover { border-color:#F8BBD0; }
+.quick-card.gold:hover { border-color:#FFE082; }
+.quick-card.teal:hover { border-color:#B2DFDB; }
+
+.qc-icon {
+width:56px; height:56px; border-radius:16px;
+display:flex; align-items:center; justify-content:center;
+font-size:26px; margin-bottom:16px;
+}
+.qc-icon.purple { background:var(–purple-pale); }
+.qc-icon.pink { background:var(–pink-light); }
+.qc-icon.gold { background:#FFF8E1; }
+.qc-icon.teal { background:var(–teal-light); }
+.qc-icon.orange { background:var(–orange-light); }
+.qc-icon.blue { background:var(–blue-light); }
+
+.qc-title { font-size:18px; font-weight:800; color:var(–purple-deep); margin-bottom:8px; }
+.qc-desc { font-size:13px; color:#7a6b9a; line-height:1.7; }
+.qc-arrow {
+display:inline-flex; align-items:center; gap:6px;
+margin-top:16px; font-size:13px; font-weight:700; color:var(–purple-mid);
+text-decoration:none;
+}
+
+/* ─── WEEKLY PLANS ─── */
+.plans-section { background:white; }
+.days-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.day-card {
+border-radius:20px; padding:20px 16px; text-align:center;
+border:2px solid; transition:all 0.3s; cursor:pointer;
+}
+.day-card:hover { transform:translateY(-4px); box-shadow:var(–shadow-card); }
+.day-card.sunday { background:#EDE7F6; border-color:var(–purple-light); }
+.day-card.monday { background:#FCE4EC; border-color:#F48FB1; }
+.day-card.tuesday { background:#E8F5E9; border-color:#A5D6A7; }
+.day-card.wednesday { background:#E3F2FD; border-color:#90CAF9; }
+.day-card.thursday { background:#FFF8E1; border-color:#FFD54F; }
+.day-header {
+font-size:14px; font-weight:800; padding:6px 14px;
+border-radius:var(–radius-pill); margin-bottom:14px;
+display:inline-block;
+}
+.day-card.sunday .day-header { background:var(–purple-deep); color:white; }
+.day-card.monday .day-header { background:var(–pink); color:white; }
+.day-card.tuesday .day-header { background:var(–green); color:white; }
+.day-card.wednesday .day-header { background:var(–blue); color:white; }
+.day-card.thursday .day-header { background:var(–gold); color:var(–text-dark); }
+.day-icon { font-size:32px; margin-bottom:10px; display:block; }
+.day-skill { font-size:13px; font-weight:700; color:var(–text-dark); margin-bottom:6px; }
+.day-tool {
+font-size:11px; color:white; padding:4px 10px; border-radius:var(–radius-pill);
+display:inline-block; font-weight:600;
+}
+.day-card.sunday .day-tool { background:var(–purple-mid); }
+.day-card.monday .day-tool { background:var(–pink); }
+.day-card.tuesday .day-tool { background:var(–green); }
+.day-card.wednesday .day-tool { background:var(–blue); }
+.day-card.thursday .day-tool { background:var(–gold); color:var(–text-dark); }
+
+/* ─── INITIATIVES ─── */
+.initiatives-section { background:var(–bg-main); }
+.initiatives-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.init-card {
+background:white; border-radius:var(–radius-card);
+padding:28px; box-shadow:var(–shadow-soft);
+border:2px solid var(–lavender); transition:all 0.3s;
+display:flex; flex-direction:column; gap:14px;
+}
+.init-card:hover { transform:translateY(-4px); box-shadow:var(–shadow-card); border-color:var(–purple-light); }
+.init-icon-wrap {
+width:60px; height:60px; border-radius:18px;
+background:linear-gradient(135deg, var(–purple-pale), var(–lavender));
+display:flex; align-items:center; justify-content:center; font-size:28px;
+}
+.init-title { font-size:16px; font-weight:800; color:var(–purple-deep); }
+.init-desc { font-size:13px; color:#7a6b9a; line-height:1.7; flex:1; }
+.init-tag {
+display:inline-block; background:var(–purple-pale);
+border-radius:var(–radius-pill); padding:4px 14px;
+font-size:11px; font-weight:700; color:var(–purple-mid);
+}
+
+/* ─── ACHIEVEMENTS ─── */
+.achievements-section { background:white; }
+.ach-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.ach-card {
+background:var(–purple-ultra); border-radius:20px; padding:24px 20px; text-align:center;
+border:2px solid var(–lavender); transition:all 0.3s;
+}
+.ach-card:hover { transform:translateY(-4px); background:var(–purple-pale); }
+.ach-icon { font-size:36px; margin-bottom:12px; display:block; }
+.ach-title { font-size:14px; font-weight:800; color:var(–purple-deep); margin-bottom:6px; }
+.ach-desc { font-size:12px; color:var(–text-light); line-height:1.6; }
+
+/* ─── MISSION ─── */
+.mission-section {
+background:linear-gradient(135deg, #F8F4FF 0%, #FFF0F5 50%, #FFF8E1 100%);
+padding:80px 0;
+}
+.mission-inner {
+max-width:760px; margin:0 auto; text-align:center;
+}
+.mission-icon-wrap {
+width:80px; height:80px; border-radius:50%;
+background:linear-gradient(135deg, var(–purple-deep), var(–purple-mid));
+display:flex; align-items:center; justify-content:center;
+font-size:36px; margin:0 auto 24px;
+box-shadow:0 12px 36px rgba(107,79,160,0.3);
+}
+.mission-text {
+font-size:clamp(1.1rem, 2.5vw, 1.5rem); font-weight:700;
+color:var(–text-dark); line-height:1.8;
+}
+.mission-text span { color:var(–purple-deep); }
+.mission-quote {
+margin-top:40px; background:white; border-radius:var(–radius-card);
+padding:28px 40px; box-shadow:var(–shadow-soft);
+border:2px solid var(–lavender);
+font-size:18px; font-weight:800; color:var(–purple-deep);
+font-style:italic;
+}
+
+/* ─── GALLERY ─── */
+.gallery-section { background:var(–bg-main); padding:80px 0; }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.gallery-card {
+border-radius:20px; overflow:hidden; position:relative;
+aspect-ratio:1; cursor:pointer;
+box-shadow:var(–shadow-soft);
+transition:all 0.3s;
+}
+.gallery-card:hover { transform:scale(1.04); box-shadow:0 16px 40px rgba(107,79,160,0.22); }
+.gallery-card-inner {
+width:100%; height:100%;
+display:flex; flex-direction:column;
+align-items:center; justify-content:center;
+font-size:40px;
+transition:all 0.3s;
+}
+.gallery-card:nth-child(1) .gallery-card-inner { background:linear-gradient(135deg, #EDE7F6, #D1C4E9); }
+.gallery-card:nth-child(2) .gallery-card-inner { background:linear-gradient(135deg, #FCE4EC, #F8BBD0); }
+.gallery-card:nth-child(3) .gallery-card-inner { background:linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+.gallery-card:nth-child(4) .gallery-card-inner { background:linear-gradient(135deg, #FFF8E1, #FFE082); }
+.gallery-card:nth-child(5) .gallery-card-inner { background:linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+.gallery-card:nth-child(6) .gallery-card-inner { background:linear-gradient(135deg, #FBE9E7, #FFCCBC); }
+.gallery-card:nth-child(7) .gallery-card-inner { background:linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+.gallery-card:nth-child(8) .gallery-card-inner { background:linear-gradient(135deg, #E0F2F1, #B2DFDB); }
+.gallery-label {
+font-size:13px; font-weight:700; color:var(–text-dark); margin-top:10px;
+}
+.gallery-overlay {
+position:absolute; inset:0;
+background:rgba(107,79,160,0.85);
+display:flex; align-items:center; justify-content:center;
+opacity:0; transition:opacity 0.3s;
+}
+.gallery-card:hover .gallery-overlay { opacity:1; }
+.gallery-overlay span { color:white; font-size:13px; font-weight:700; }
+
+/* ─── TESTIMONIAL ─── */
+.testimonial-section { background:white; padding:80px 0; }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.test-card {
+background:var(–purple-ultra); border-radius:var(–radius-card); padding:28px;
+border:2px solid var(–lavender); box-shadow:var(–shadow-soft);
+transition:all 0.3s; position:relative;
+}
+.test-card:hover { transform:translateY(-4px); }
+.test-quote { font-size:48px; color:var(–purple-light); line-height:0.8; margin-bottom:12px; }
+.test-text { font-size:14px; color:#5a4a7a; line-height:1.8; font-weight:500; margin-bottom:20px; }
+.test-author { display:flex; align-items:center; gap:12px; }
+.test-avatar {
+width:44px; height:44px; border-radius:50%;
+background:linear-gradient(135deg, var(–purple-deep), var(–purple-mid));
+display:flex; align-items:center; justify-content:center;
+font-size:18px; color:white; font-weight:700;
+flex-shrink:0;
+}
+.test-name { font-size:14px; font-weight:800; color:var(–purple-deep); }
+.test-role-tag { font-size:11px; color:var(–text-light); }
+.stars { color:var(–gold); font-size:14px; margin-top:4px; }
+
+/* ─── CONTACT ─── */
+.contact-section { background:linear-gradient(135deg, var(–purple-deep) 0%, #7B5EA7 100%); padding:80px 0; }
+.contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.contact-left .contact-title { font-size:2rem; font-weight:900; color:white; margin-bottom:12px; }
+.contact-left .contact-desc { font-size:15px; color:rgba(255,255,255,0.8); line-height:1.8; }
+.contact-cards { display:flex; flex-direction:column; gap:16px; margin-top:32px; }
+.contact-card {
+background:rgba(255,255,255,0.12); backdrop-filter:blur(10px);
+border:1.5px solid rgba(255,255,255,0.2); border-radius:16px;
+padding:18px 20px; display:flex; align-items:center; gap:16px;
+transition:all 0.3s;
+}
+.contact-card:hover { background:rgba(255,255,255,0.2); }
+.contact-icon { font-size:24px; }
+.contact-info .label { font-size:12px; color:rgba(255,255,255,0.6); font-weight:600; }
+.contact-info .val { font-size:14px; color:white; font-weight:700; }
+
+.contact-form {
+background:white; border-radius:28px; padding:36px;
+box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+.contact-form h3 { font-size:20px; font-weight:800; color:var(–purple-deep); margin-bottom:24px; }
+.form-group { margin-bottom:18px; }
+.form-group label { display:block; font-size:13px; font-weight:700; color:var(–text-mid); margin-bottom:8px; }
+.form-group input, .form-group textarea {
+width:100%; padding:12px 16px; border-radius:12px;
+border:2px solid var(–lavender); font-family:‘Tajawal’,sans-serif;
+font-size:14px; color:var(–text-dark); background:var(–purple-ultra);
+outline:none; transition:all 0.2s; resize:none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color:var(–purple-mid); background:white; }
+.form-group textarea { height:100px; }
+.btn-submit {
+width:100%; padding:14px; background:linear-gradient(135deg, var(–purple-deep), var(–purple-mid));
+color:white; border:none; border-radius:var(–radius-pill);
+font-family:‘Tajawal’,sans-serif; font-size:16px; font-weight:700; cursor:pointer;
+transition:all 0.3s; box-shadow:0 6px 20px rgba(107,79,160,0.35);
+}
+.btn-submit:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(107,79,160,0.45); }
+
+/* ─── FOOTER ─── */
+footer {
+background:#2D1B5A; padding:40px 0 24px; text-align:center;
+}
+.footer-logo { font-size:20px; font-weight:900; color:white; margin-bottom:6px; }
+.footer-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:24px; }
+.footer-links { display:flex; justify-content:center; gap:24px; margin-bottom:20px; flex-wrap:wrap; }
+.footer-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:13px; font-weight:600; transition:color 0.2s; }
+.footer-links a:hover { color:var(–gold-light); }
+.footer-divider { height:1px; background:rgba(255,255,255,0.1); margin:20px 0; }
+.footer-copy { font-size:12px; color:rgba(255,255,255,0.4); }
+.footer-social { display:flex; justify-content:center; gap:12px; margin-bottom:20px; }
+.social-btn {
+width:38px; height:38px; border-radius:50%;
+background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+display:flex; align-items:center; justify-content:center;
+font-size:16px; cursor:pointer; transition:all 0.2s; color:white;
+text-decoration:none;
+}
+.social-btn:hover { background:var(–purple-mid); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlideDown {
+from { opacity:0; transform:translateY(30px); }
+to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeSlideLeft {
+from { opacity:0; transform:translateX(30px); }
+to { opacity:1; transform:translateX(0); }
+}
+@keyframes floatAnim {
+0%,100% { transform:translateY(0); }
+50% { transform:translateY(-10px); }
+}
+@keyframes pulse {
+0%,100% { opacity:1; transform:scale(1); }
+50% { opacity:0.5; transform:scale(0.8); }
+}
+@keyframes countUp {
+from { opacity:0; transform:translateY(20px); }
+to { opacity:1; transform:translateY(0); }
+}
+
+.reveal {
+opacity:0; transform:translateY(30px);
+transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-d1 { transition-delay:0.1s; }
+.reveal-d2 { transition-delay:0.2s; }
+.reveal-d3 { transition-delay:0.3s; }
+.reveal-d4 { transition-delay:0.4s; }
+
+/* ─── SCROLL TO TOP ─── */
+.scroll-top {
+position:fixed; bottom:32px; left:32px; z-index:200;
+width:48px; height:48px; border-radius:50%;
+background:var(–purple-deep); color:white;
+display:flex; align-items:center; justify-content:center;
+font-size:20px; cursor:pointer;
+box-shadow:0 6px 20px rgba(107,79,160,0.4);
+opacity:0; transform:scale(0.8);
+transition:all 0.3s;
+border:none;
+}
+.scroll-top.show { opacity:1; transform:scale(1); }
+.scroll-top:hover { background:var(–purple-mid); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width:900px) {
+.hero { flex-direction:column; padding:40px 24px 60px; text-align:center; }
+.hero-visual { width:100%; max-width:400px; }
+.hero-btns { justify-content:center; }
+.hero-quote { text-align:right; }
+.nav-links { display:none; }
+.stats-grid, .ach-grid { grid-template-columns:repeat(2,1fr); }
+.quick-grid, .initiatives-grid, .test-grid { grid-template-columns:1fr 1fr; }
+.gallery-grid { grid-template-columns:repeat(2,1fr); }
+.days-grid { grid-template-columns:1fr 1fr; }
+.contact-inner { grid-template-columns:1fr; }
+.about-inner { flex-direction:column; }
+.about-visual { width:100%; }
+.container { padding:0 20px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🌟</div>
+    <div>
+      <div class="logo-text">منصة نعمه التعليمية</div>
+      <div class="logo-sub">Neamah Educational Hub</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">نبذتي</a></li>
+    <li><a href="#plans">الخطط الأسبوعية</a></li>
+    <li><a href="#initiatives">المبادرات</a></li>
+    <li><a href="#achievements">الإنجازات</a></li>
+    <li><a href="#gallery">المعرض</a></li>
+    <li><a href="#contact" class="nav-cta">تواصلي معي 💜</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-circle c3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      منصة تعليمية رقمية متكاملة
+    </div>
+
+```
+<h1>👩‍🏫 نعمه فائع <span>عسيري</span></h1>
+
+<div class="hero-subtitle">
+  <span class="tag">معلمة لغة إنجليزية</span>
+  <span class="tag">الابتكار التعليمي</span>
+  <span class="tag">التقنية</span>
+  <span class="tag">صناعة الأثر</span>
+</div>
+
+<div class="hero-quote">
+  <span class="quote-mark">"</span>
+  لأن التعليم رسالة… نصنع الأثر بالإبداع، ونبني المستقبل بالمعرفة.
+</div>
+
+<div class="hero-btns">
+  <a href="#achievements" class="btn btn-primary">🏆 إنجازاتي</a>
+  <a href="#students" class="btn btn-outline">👩‍🎓 أعمال الطالبات</a>
+  <a href="#plans" class="btn btn-outline">📚 الخطط الأسبوعية</a>
+  <a href="#initiatives" class="btn btn-gold">💡 المبادرات</a>
+  <a href="#contact" class="btn btn-outline">📩 تواصل معي</a>
+</div>
+```
+
+  </div>
+
+  <div class="hero-visual" style="margin-right:auto; margin-left:0; padding-right:40px;">
+    <div style="position:relative;">
+      <div class="floating-badge fb1">
+        <span>🏅</span>
+        <div>
+          <div style="font-size:12px;color:var(--purple-deep);">خبرة تعليمية</div>
+          <div style="font-size:10px;color:var(--text-light);">+16 سنة</div>
+        </div>
+      </div>
+      <div class="floating-badge fb2">
+        <span>✨</span>
+        <div>
+          <div style="font-size:12px;color:var(--purple-deep);">مشاريع رقمية</div>
+          <div style="font-size:10px;color:var(--text-light);">+50 مشروع</div>
+        </div>
+      </div>
+
+```
+  <div class="hero-card-main">
+    <div class="teacher-avatar">👩‍🏫</div>
+    <div class="teacher-name">نعمه فائع عسيري</div>
+    <div class="teacher-role">الثانوية الأولى بجازان | وزارة التعليم</div>
+
+    <div class="stats-mini">
+      <div class="stat-mini-card">
+        <div class="val">+500</div>
+        <div class="lbl">طالبة مستفيدة</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="val">+100</div>
+        <div class="lbl">مبادرة ونشاط</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="val">+50</div>
+        <div class="lbl">مشروع رقمي</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="val">+16</div>
+        <div class="lbl">سنة خبرة</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; padding-top:16px; border-top:1px dashed var(--lavender); display:flex; align-items:center; gap:8px; justify-content:center;">
+      <span style="font-size:12px; color:var(--text-light); font-weight:600;">📍 جازان – المملكة العربية السعودية</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-section py-section" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">💜 نبذة مختصرة</div>
+      <h2 class="section-title">من أنا؟</h2>
+      <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="about-inner">
+      <div class="about-text reveal reveal-d1">
+        <p>مرحبًا بكم في منصتي التعليمية الرقمية، مساحة تجمع خبرتي التعليمية، إنجازاتي المهنية، أعمال طالباتي المبدعات، والمبادرات التي تهدف إلى تطوير التعليم وصناعة بيئة تعلم ملهمة تواكب رؤية المستقبل.</p>
+        <p>معلمة لغة إنجليزية في الثانوية الأولى بجازان، أؤمن بأن التعليم رسالة سامية تستحق الإبداع والتجديد في كل يوم. أجمع بين الأسس التعليمية الراسخة وأحدث أدوات التقنية الرقمية لتقديم تجربة تعلم لا تُنسى.</p>
+        <div class="about-chips">
+          <span class="chip">🤖 الذكاء الاصطناعي</span>
+          <span class="chip">💻 التحول الرقمي</span>
+          <span class="chip">📚 تعليم اللغة الإنجليزية</span>
+          <span class="chip">🎯 التميز الوظيفي</span>
+          <span class="chip">🌟 ريادة الفصل</span>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-d2">
+        <div class="about-card">
+          <div class="about-card-title">✨ أبرز ما أقدمه</div>
+          <ul class="about-list">
+            <li><span class="check">💜</span> خطط أسبوعية مبتكرة تدمج التقنية</li>
+            <li><span class="check">💜</span> مشاريع ذكاء اصطناعي للطالبات</li>
+            <li><span class="check">💜</span> سجلات متابعة وتقييم ذكية</li>
+            <li><span class="check">💜</span> أنشطة لاصفية وإذاعة مدرسية متميزة</li>
+            <li><span class="check">💜</span> تواصل فعّال مع أولياء الأمور</li>
+            <li><span class="check">💜</span> ورش تدريبية ومبادرات مجتمعية</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-d1">
+        <span class="stat-icon">⏳</span>
+        <div class="stat-num"><span class="plus">+</span>16</div>
+        <div class="stat-label">سنة خبرة تعليمية</div>
+      </div>
+      <div class="stat-card reveal reveal-d2">
+        <span class="stat-icon">🚀</span>
+        <div class="stat-num"><span class="plus">+</span>100</div>
+        <div class="stat-label">مبادرة ونشاط</div>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <span class="stat-icon">👩‍🎓</span>
+        <div class="stat-num"><span class="plus">+</span>500</div>
+        <div class="stat-label">طالبة مستفيدة</div>
+      </div>
+      <div class="stat-card reveal reveal-d4">
+        <span class="stat-icon">💻</span>
+        <div class="stat-num"><span class="plus">+</span>50</div>
+        <div class="stat-label">مشروع رقمي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK SECTIONS -->
+
+<section class="quick-section py-section" id="sections">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">🏆 أقسام المنصة</div>
+      <h2 class="section-title">اكتشفي <span>محتوى المنصة</span></h2>
+      <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="quick-grid">
+      <div class="quick-card purple reveal reveal-d1">
+        <div class="qc-icon purple">📚</div>
+        <div class="qc-title">الخطط الأسبوعية</div>
+        <div class="qc-desc">خطط مبتكرة وحديثة لمادة اللغة الإنجليزية تدمج التقنية الرقمية وأساليب التعلم النشط.</div>
+        <a href="#plans" class="qc-arrow">استعراض الخطط ←</a>
+      </div>
+      <div class="quick-card pink reveal reveal-d2">
+        <div class="qc-icon pink">📋</div>
+        <div class="qc-title">سجل متابعة الطالبات</div>
+        <div class="qc-desc">نظام متابعة ذكي يرصد مسيرة الطالبة الأكاديمية بدقة وشمولية.</div>
+        <a href="#" class="qc-arrow">عرض السجل ←</a>
+      </div>
+      <div class="quick-card gold reveal reveal-d3">
+        <div class="qc-icon gold">🎤</div>
+        <div class="qc-title">الأنشطة اللاصفية</div>
+        <div class="qc-desc">برامج الإذاعة المدرسية والأنشطة المتنوعة التي تثري التجربة التعليمية.</div>
+        <a href="#" class="qc-arrow">اكتشفي الأنشطة ←</a>
+      </div>
+      <div class="quick-card teal reveal reveal-d1">
+        <div class="qc-icon teal">👩‍🎓</div>
+        <div class="qc-title">أعمال الطالبات</div>
+        <div class="qc-desc">إبداعات الطالبات ومشاريعهن المميزة التي تعكس مستواهن الرائع وإبداعهن.</div>
+        <a href="#students" class="qc-arrow">مشاهدة الأعمال ←</a>
+      </div>
+      <div class="quick-card orange reveal reveal-d2">
+        <div class="qc-icon orange">💡</div>
+        <div class="qc-title">المبادرات التقنية</div>
+        <div class="qc-desc">مشاريع الذكاء الاصطناعي والتحول الرقمي التي تُحدث أثرًا حقيقيًا في بيئة التعليم.</div>
+        <a href="#initiatives" class="qc-arrow">تعرفي على المبادرات ←</a>
+      </div>
+      <div class="quick-card blue reveal reveal-d3">
+        <div class="qc-icon blue">🏅</div>
+        <div class="qc-title">الإنجازات والجوائز</div>
+        <div class="qc-desc">مسيرة حافلة بالجوائز والشهادات والمشاركات المهنية المتميزة على المستويين المحلي والوطني.</div>
+        <a href="#achievements" class="qc-arrow">الإنجازات ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY PLANS -->
+
+<section class="plans-section py-section" id="plans">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">📚 خطة الأيام الدراسية</div>
+      <h2 class="section-title">الخطط <span>الأسبوعية</span></h2>
+      <p class="section-desc">رحلة تعلم مبتكرة نحو التميز الرقمي في اللغة الإنجليزية</p>
+      <div class="section-divider" style="margin-top:16px;"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="days-grid reveal">
+      <div class="day-card sunday">
+        <span class="day-header">الأحد</span>
+        <span class="day-icon">📖</span>
+        <div class="day-skill">Reading & Vocabulary<br>فهم النص واستخراج المفردات</div>
+        <span class="day-tool">Quizizz</span>
+      </div>
+      <div class="day-card monday">
+        <span class="day-header">الاثنين</span>
+        <span class="day-icon">✍️</span>
+        <div class="day-skill">Writing<br>كتابة فقرة قصيرة صحيحة</div>
+        <span class="day-tool">Canva Docs</span>
+      </div>
+      <div class="day-card tuesday">
+        <span class="day-header">الثلاثاء</span>
+        <span class="day-icon">💡</span>
+        <div class="day-skill">Grammar<br>تطبيق قاعدة الدرس</div>
+        <span class="day-tool">Wordwall</span>
+      </div>
+      <div class="day-card wednesday">
+        <span class="day-header">الأربعاء</span>
+        <span class="day-icon">🎧</span>
+        <div class="day-skill">Listening & Speaking<br>تحسين النطق والاستماع</div>
+        <span class="day-tool">BBC Learning English</span>
+      </div>
+      <div class="day-card thursday">
+        <span class="day-header">الخميس</span>
+        <span class="day-icon">✅</span>
+        <div class="day-skill">Review & Assessment<br>تقييم شامل ومراجعة</div>
+        <span class="day-tool">Google Forms</span>
+      </div>
+    </div>
+
+```
+<div style="margin-top:32px; text-align:center;">
+  <a href="#" class="btn btn-primary">📥 تحميل الخطط الكاملة</a>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- INITIATIVES -->
+
+<section class="initiatives-section py-section" id="initiatives">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">💡 المبادرات التقنية</div>
+      <h2 class="section-title">مشاريع <span>التحول الرقمي</span></h2>
+      <p class="section-desc">مبادرات تهدف إلى دمج التقنية الحديثة في العملية التعليمية لتحقيق التميز</p>
+      <div class="section-divider" style="margin-top:16px;"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="initiatives-grid">
+      <div class="init-card reveal reveal-d1">
+        <div class="init-icon-wrap">🤖</div>
+        <div class="init-title">مرآة الإنجليزية الذكية</div>
+        <div class="init-desc">تطبيق تعليمي يعتمد على الذكاء الاصطناعي لتقييم مستوى اللغة الإنجليزية وتتبع تقدم الطالبات بمستويات CEFR.</div>
+        <span class="init-tag">🚀 مشروع رقمي متميز</span>
+      </div>
+      <div class="init-card reveal reveal-d2">
+        <div class="init-icon-wrap">📊</div>
+        <div class="init-title">منصة التميز التعليمي الذكي</div>
+        <div class="init-desc">لوحة تحكم متكاملة للمعلمة تتابع معايير التقييم الـ11 وتدير الحضور والدرجات والتواصل مع أولياء الأمور.</div>
+        <span class="init-tag">💻 تقنية متقدمة</span>
+      </div>
+      <div class="init-card reveal reveal-d3">
+        <div class="init-icon-wrap">🌱</div>
+        <div class="init-title">بطاقة النمو الذكي للطالبة</div>
+        <div class="init-desc">نظام تقييم شمولي يقيس 5 مجالات متكاملة للطالبة مع نظام شارات وتوصيات تعليمية مخصصة.</div>
+        <span class="init-tag">🏆 ابتكار تعليمي</span>
+      </div>
+      <div class="init-card reveal reveal-d1">
+        <div class="init-icon-wrap">📅</div>
+        <div class="init-title">تقويم الفعاليات التفاعلي</div>
+        <div class="init-desc">تطبيق تقويم مدرسي متكامل يضم أكثر من 40 مناسبة وطنية وعالمية مع قوالب تقارير جاهزة بالعربية.</div>
+        <span class="init-tag">📱 تطبيق تفاعلي</span>
+      </div>
+      <div class="init-card reveal reveal-d2">
+        <div class="init-icon-wrap">👥</div>
+        <div class="init-title">نظام متابعة الغياب الذكي</div>
+        <div class="init-desc">نظام حضور متكامل مع قاعدة بيانات Firebase وتواصل مع أولياء الأمور عبر واتساب ورسائل رسمية.</div>
+        <span class="init-tag">🔗 تكامل رقمي</span>
+      </div>
+      <div class="init-card reveal reveal-d3">
+        <div class="init-icon-wrap">🎬</div>
+        <div class="init-title">محتوى الفيديو التعليمي الذكي</div>
+        <div class="init-desc">استخدام منصات الذكاء الاصطناعي لإنشاء محتوى فيديو تعليمي باللغتين العربية والإنجليزية.</div>
+        <span class="init-tag">🎯 إبداع رقمي</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section class="achievements-section py-section" id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">🏅 الإنجازات</div>
+      <h2 class="section-title">مسيرة <span>حافلة بالتميز</span></h2>
+      <p class="section-desc">إنجازات مهنية تعكس الاجتهاد والإبداع المستمر في خدمة التعليم</p>
+      <div class="section-divider" style="margin-top:16px;"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card reveal reveal-d1">
+        <span class="ach-icon">🥇</span>
+        <div class="ach-title">جوائز التميز الوطنية</div>
+        <div class="ach-desc">تكريمات على مستوى وزارة التعليم والمنطقة التعليمية بجازان</div>
+      </div>
+      <div class="ach-card reveal reveal-d2">
+        <span class="ach-icon">📜</span>
+        <div class="ach-title">شهادات مهنية معتمدة</div>
+        <div class="ach-desc">شهادات في تقنيات التعليم والذكاء الاصطناعي من مؤسسات دولية معتمدة</div>
+      </div>
+      <div class="ach-card reveal reveal-d3">
+        <span class="ach-icon">🎤</span>
+        <div class="ach-title">مشاركات في مؤتمرات</div>
+        <div class="ach-desc">تقديم ورش وأوراق عمل في مؤتمرات التعليم الوطنية والإقليمية</div>
+      </div>
+      <div class="ach-card reveal reveal-d4">
+        <span class="ach-icon">💡</span>
+        <div class="ach-title">مبادرات مجتمعية</div>
+        <div class="ach-desc">أكثر من 100 مبادرة ونشاط داخل المدرسة وخارجها خلال مسيرتي التعليمية</div>
+      </div>
+      <div class="ach-card reveal reveal-d1">
+        <span class="ach-icon">🌐</span>
+        <div class="ach-title">التحول الرقمي</div>
+        <div class="ach-desc">ريادة تطبيق التقنية وأدوات الذكاء الاصطناعي في بيئة الفصل الدراسي</div>
+      </div>
+      <div class="ach-card reveal reveal-d2">
+        <span class="ach-icon">📱</span>
+        <div class="ach-title">تطوير تطبيقات تعليمية</div>
+        <div class="ach-desc">أكثر من 50 مشروعًا رقميًا يخدم الطالبات وأولياء الأمور والإدارة المدرسية</div>
+      </div>
+      <div class="ach-card reveal reveal-d3">
+        <span class="ach-icon">👩‍🎓</span>
+        <div class="ach-title">نتائج الطالبات</div>
+        <div class="ach-desc">تحسين ملحوظ في مستوى الطالبات في اختبارات اللغة الإنجليزية والتقييمات الدولية</div>
+      </div>
+      <div class="ach-card reveal reveal-d4">
+        <span class="ach-icon">🤝</span>
+        <div class="ach-title">شراكات تعليمية</div>
+        <div class="ach-desc">بناء شراكات استراتيجية مع مؤسسات تعليمية ومنظمات دولية متخصصة في التعليم</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+
+<section class="mission-section" id="mission">
+  <div class="container">
+    <div class="mission-inner reveal">
+      <div class="section-label">🎯 رسالة المنصة</div>
+      <div style="height:24px;"></div>
+      <div class="mission-icon-wrap">🌟</div>
+      <p class="mission-text">
+        نسعى لصناعة بيئة تعليمية حديثة تجمع بين <span>المعرفة والقيم والإبداع</span>؛ ليكون كل طالب وطالبة قادرًا على التميز بثقة ومواكبة متطلبات المستقبل.
+      </p>
+      <div class="mission-quote">
+        "التقنية ليست للترفيه فقط… بل طريقنا للتعلم والإبداع"
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">📸 معرض الإنجاز</div>
+      <h2 class="section-title">لحظات <span>لا تُنسى</span></h2>
+      <p class="section-desc">صور الفعاليات والورش والمسابقات والمشاركات والمبادرات</p>
+      <div class="section-divider" style="margin-top:16px;"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-card">
+        <div class="gallery-card-inner">🎉<div class="gallery-label">فعاليات مدرسية</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">🏆<div class="gallery-label">مسابقات وجوائز</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">💡<div class="gallery-label">ورش تدريبية</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">🌟<div class="gallery-label">تكريمات</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">👩‍🎓<div class="gallery-label">أعمال الطالبات</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">🎤<div class="gallery-label">الإذاعة المدرسية</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">🤝<div class="gallery-label">مبادرات مجتمعية</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-inner">📱<div class="gallery-label">مشاريع رقمية</div></div>
+        <div class="gallery-overlay"><span>عرض الصور</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonial-section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">💬 آراء الزوار</div>
+      <h2 class="section-title">ماذا يقولون <span>عن المنصة؟</span></h2>
+      <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal reveal-d1">
+        <div class="test-quote">"</div>
+        <p class="test-text">منصة تعليمية ملهمة تعكس الاحتراف والتميز الحقيقي. خطط مبتكرة ومحتوى ثري يخدم الطالبات بشكل رائع.</p>
+        <div class="test-author">
+          <div class="test-avatar">م</div>
+          <div>
+            <div class="test-name">مديرة المدرسة</div>
+            <div class="test-role-tag">الثانوية الأولى بجازان</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-d2">
+        <div class="test-quote">"</div>
+        <p class="test-text">استفادت ابنتي كثيرًا من الخطط الأسبوعية والأنشطة الرقمية. منصة تعليمية متكاملة ومدروسة بعناية واحتراف.</p>
+        <div class="test-author">
+          <div class="test-avatar">و</div>
+          <div>
+            <div class="test-name">ولية أمر طالبة</div>
+            <div class="test-role-tag">من الثانوية الأولى</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-d3">
+        <div class="test-quote">"</div>
+        <p class="test-text">التقنية التعليمية في أبهى صورها! معلمة تجمع بين الإبداع والتخصص وتصنع أثرًا حقيقيًا في حياة طالباتها.</p>
+        <div class="test-author">
+          <div class="test-avatar">ز</div>
+          <div>
+            <div class="test-name">زميلة معلمة</div>
+            <div class="test-role-tag">مشرفة تربوية</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="section-label" style="background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.3); color:white;">📩 تواصل معي</div>
+        <h2 class="contact-title" style="margin-top:16px;">يسعدني التواصل <br>معكم دائمًا 💜</h2>
+        <p class="contact-desc">هل لديكم استفسار أو فكرة تعليمية أو رغبة في التعاون؟ لا تترددوا في التواصل معي — أنا هنا لخدمة التعليم وصناعة الأثر معًا.</p>
+
+```
+    <div class="contact-cards">
+      <div class="contact-card">
+        <span class="contact-icon">📧</span>
+        <div class="contact-info">
+          <div class="label">البريد الإلكتروني</div>
+          <div class="val">neamah@education.sa</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📍</span>
+        <div class="contact-info">
+          <div class="label">الموقع</div>
+          <div class="val">جازان – المملكة العربية السعودية</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">🏫</span>
+        <div class="contact-info">
+          <div class="label">المدرسة</div>
+          <div class="val">الثانوية الأولى بجازان</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal reveal-d2">
+    <h3>💌 أرسلي رسالة</h3>
+    <div class="form-group">
+      <label>الاسم الكريم</label>
+      <input type="text" placeholder="اكتبي اسمك هنا...">
+    </div>
+    <div class="form-group">
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="بريدك الإلكتروني...">
+    </div>
+    <div class="form-group">
+      <label>الموضوع</label>
+      <input type="text" placeholder="موضوع الرسالة...">
+    </div>
+    <div class="form-group">
+      <label>الرسالة</label>
+      <textarea placeholder="اكتبي رسالتك هنا..."></textarea>
+    </div>
+    <button class="btn-submit">إرسال الرسالة 💜</button>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">🌟 منصة نعمه التعليمية</div>
+    <div class="footer-sub">Neamah Educational Hub | جازان – المملكة العربية السعودية</div>
+    <div class="footer-social">
+      <a class="social-btn" href="#" title="تويتر">𝕏</a>
+      <a class="social-btn" href="#" title="انستغرام">📸</a>
+      <a class="social-btn" href="#" title="يوتيوب">▶</a>
+      <a class="social-btn" href="#" title="لينكدإن">in</a>
+    </div>
+    <div class="footer-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">نبذتي</a>
+      <a href="#plans">الخطط الأسبوعية</a>
+      <a href="#initiatives">المبادرات</a>
+      <a href="#achievements">الإنجازات</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#contact">تواصل معي</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">© 2026 منصة نعمه التعليمية – جميع الحقوق محفوظة | صُنع بـ 💜 من أجل التعليم</div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Counter animation
+  function animateCounter(el, target, duration=1800) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.querySelector('.stat-num').innerHTML =
+        `<span class="plus">+</span>${Math.floor(start)}`;
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted) {
+        e.target.dataset.counted = true;
+        const cards = e.target.querySelectorAll('.stat-card');
+        const targets = [16, 100, 500, 50];
+        cards.forEach((card, i) => animateCounter(card, targets[i]));
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsSection = document.querySelector('.stats-section');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
